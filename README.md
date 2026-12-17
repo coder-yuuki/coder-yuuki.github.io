@@ -17,7 +17,7 @@ GitHub Pagesのユーザーサイト（`https://coder-yuuki.github.io/`）とし
 | `/voicetageditor/` | VoiceTagEditor ダウンロード・サポート |
 | `/voicetageditor/privacy.html` | VoiceTagEditor プライバシーポリシー |
 
-にゃんボイスは `nyanvoice.com`（別リポジトリ `nyanvoice_site`）にあります。
+にゃんボイスは `nyanvoice.com`（別リポジトリ `nyanvoice_site`）、こえぴっくは `koepick.com`（別リポジトリ `voice-discover`）にあります。
 
 ## 構成
 
