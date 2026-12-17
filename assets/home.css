@@ -2,18 +2,22 @@
    方針:
    - ベタ塗りだけで組む。ぼかしグラデーション・影・ピル型バッジは使わない。
    - 音声プレイヤーの部品（シークバー・波形・トラック番号）を、区切りと並びの骨組みに使う。
-   - 下線は「その作品でいちばん押してほしいリンク」と文中リンクだけ。 */
+   - 下線は「その作品でいちばん押してほしいリンク」と文中リンクだけ。
+   - 区切りは3段階: セクション＝太い線 / グループ＝帯の見出し / 作品＝番号の行。作品は箱で囲まない。
+   - 線で囲むのは募集のチケット1枚だけ。 */
 body.home-page {
   --bg: #fffaf2;
   --ink: #2a2233;
   --muted: #675d6c;
   --muted-top: #5b4a52;   /* プロフィールの帯の上で使う補助色 */
   --line: #e9dccb;
-  --rule: #c9b9aa;        /* トラック番号の点線 */
+  --rule: #c9b9aa;        /* 区切りの細い線 */
+  --leader: #b5a394;      /* トラック番号の点線 */
   --accent: #e2512f;      /* シークバー・再生マーク・下線 */
   --accent-text: #bf3d1e; /* 小さい文字に使う差し色 */
   --top: #ffc9b0;         /* プロフィールの帯 */
   --marker: #ffd75e;      /* 見出しのマーカー */
+  --band: #f3e6d3;        /* グループ見出しの帯 */
   --frame: #2a2233;       /* 画面写真のふち */
   --tint-mint: #bfe5cc;
   --tint-pink: #fbc4d0;
@@ -35,10 +39,12 @@ body.home-page {
     --muted-top: #e2cbc3;
     --line: #353039;
     --rule: #5d5462;
+    --leader: #6f6575;
     --accent: #ff8562;
     --accent-text: #ff9c7f;
     --top: #5b3026;
     --marker: #7a5d10;
+    --band: #2e2a33;
     --frame: #0e0d11;
     --tint-mint: #1f4a39;
     --tint-pink: #5a2b3a;
@@ -271,11 +277,14 @@ body.home-page {
 
 /* セクション */
 .block {
-  padding-top: 48px;
+  padding-top: 28px;
 }
 
-.me-wave + main > .block:first-child {
-  padding-top: 28px;
+/* セクションの区切り: 太い線 */
+.block + .block {
+  margin-top: 60px;
+  padding-top: 34px;
+  border-top: 2px solid var(--ink);
 }
 
 .block h2 {
@@ -290,15 +299,18 @@ body.home-page {
   margin-left: -6px;
 }
 
+/* グループの区切り: 幅いっぱいの帯の見出し */
 .group-title {
-  margin-top: 32px;
+  margin-top: 44px;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background: var(--band);
   font-size: .9375rem;
-  color: var(--muted);
-  letter-spacing: .08em;
+  letter-spacing: .1em;
 }
 
-.group-title::before {
-  content: "— ";
+.block h2 + .group-title {
+  margin-top: 24px;
 }
 
 /* トラック番号の行: 「01 ・・・・・ Web」。曲目リストの「曲名 ・・・ 再生時間」の並び */
@@ -321,7 +333,7 @@ body.home-page {
   order: 1;
   flex: 1;
   min-width: 24px;
-  border-bottom: 2px dotted var(--rule);
+  border-bottom: 2px dotted var(--leader);
   transform: translateY(-.3em);
 }
 
@@ -338,7 +350,7 @@ body.home-page {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 14px 0 0;
+  margin: 0;
   font-size: 1.5rem;
   line-height: 1.4;
 }
@@ -364,20 +376,30 @@ body.home-page {
 
 .features {
   display: grid;
-  gap: 28px;
-  margin-top: 18px;
+  gap: 44px;
+  margin-top: 26px;
 }
 
+/* 作品の区切り: 「01 ・・・ Web」の行を幅いっぱいに引いて、その下に説明と画面写真を並べる */
 .feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-areas:
+    "meta meta"
+    "text shot";
+  gap: 18px 48px;
   align-items: center;
 }
 
-.feature:nth-child(even) .feature-shot {
-  order: -1;
+.feature:nth-child(even) {
+  grid-template-areas:
+    "meta meta"
+    "shot text";
 }
+
+.feature > .track-meta { grid-area: meta; }
+.feature-text { grid-area: text; }
+.feature-shot { grid-area: shot; }
 
 /* 画面写真の台紙。写真は上からのぞかせて、下は台紙で切る */
 .feature-shot {
@@ -385,8 +407,8 @@ body.home-page {
   justify-content: center;
   align-items: flex-start;
   gap: 20px;
-  height: 280px;
-  padding-top: 30px;
+  height: 252px;
+  padding-top: 26px;
   border-radius: 28px;
   background: var(--tint-mint);
   overflow: hidden;
@@ -437,14 +459,22 @@ body.home-page {
 .tracks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 36px;
-  margin-top: 18px;
+  margin-top: 26px;
 }
 
 .track {
   display: flex;
   flex-direction: column;
+  padding: 0 20px;
 }
+
+/* 横に並ぶときは縦線で区切る */
+.track + .track {
+  border-left: 1px solid var(--rule);
+}
+
+.track:first-child { padding-left: 0; }
+.track:last-child { padding-right: 0; }
 
 /* 1行に「04 [アイコン] 名前 ・・・ iPhone」と並べる */
 .track-head {
@@ -458,7 +488,7 @@ body.home-page {
   order: 1;
   flex: 1;
   min-width: 8px;
-  border-bottom: 2px dotted var(--rule);
+  border-bottom: 2px dotted var(--leader);
 }
 
 .track-head .track-where {
@@ -496,44 +526,28 @@ body.home-page {
 }
 
 /* 募集・お問い合わせ */
-.asks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 24px;
-}
-
-.ask {
+.ask-name {
   display: flex;
-  flex-direction: column;
-  padding: 26px 28px 20px;
-  border-radius: 28px;
-  background: var(--tint-mint);
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
-.ask[data-tint="pink"] { background: var(--tint-pink); }
-
-.ask h3 {
-  font-size: 1.15rem;
+.ask-name img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
 }
 
 .ask p {
   margin-top: 8px;
 }
 
-.ask .links {
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-/* 色つきの面の上では補助色を濃くする */
-.ask .sub {
-  color: color-mix(in srgb, var(--ink) 78%, transparent);
-}
-
-.other-contact {
-  margin-top: 28px;
-  max-width: 40em;
+/* 再生マークは作品を開くリンクだけ。募集のリンクにはつけない */
+.ask .go::before {
+  content: none;
 }
 
 /* 文の途中のリンクには別タブの印をつけない */
@@ -541,11 +555,68 @@ body.home-page {
   content: none;
 }
 
+/* 線で囲んだ1枚を、切り取り線で2つに分ける */
+.asks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  clip-path: inset(0 round 20px);
+}
+
+.ask {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 30px 16px;
+}
+
+.ask + .ask {
+  border-left: 2px dashed var(--ink);
+}
+
+/* 切り取り線の両端の切り欠き */
+.ask + .ask::before,
+.ask + .ask::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.ask + .ask::before { top: -13px; }
+.ask + .ask::after { bottom: -13px; }
+
+.ask-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ask-body p:first-child {
+  margin-top: 12px;
+}
+
+.ask .links {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.other-contact {
+  margin-top: 26px;
+  max-width: 40em;
+}
+
 /* フッター */
 .home-footer {
   margin-top: 64px;
   padding: 24px 0 40px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: .875rem;
 }
@@ -567,13 +638,24 @@ body.home-page {
 @media (max-width: 1007px) {
   .tracks {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
+  }
+  /* 縦に並ぶときは横線で区切る */
+  .track,
+  .track:first-child,
+  .track:last-child {
+    padding: 0;
+  }
+  .track + .track {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
   }
 }
 
 @media (max-width: 860px) {
   .feature {
-    gap: 28px;
+    column-gap: 28px;
   }
   .feature-shot .phone {
     width: 168px;
@@ -646,18 +728,27 @@ body.home-page {
     flex-basis: 100%;
     padding-bottom: 0;
   }
-  .block {
-    padding-top: 44px;
+  .block + .block {
+    margin-top: 44px;
+    padding-top: 28px;
+  }
+  .group-title {
+    margin-top: 40px;
   }
   .features {
-    gap: 32px;
+    gap: 40px;
   }
-  .feature {
+  /* 番号の行 → 画面写真 → 説明 の順に縦に積む */
+  .feature,
+  .feature:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    grid-template-areas:
+      "meta"
+      "shot"
+      "text";
+    gap: 14px;
   }
   .feature .feature-shot {
-    order: -1;
     height: 184px;
     padding-top: 22px;
     border-radius: 24px;
@@ -677,14 +768,24 @@ body.home-page {
   .work-name {
     font-size: 1.35rem;
   }
+  /* チケットを上下2枚に積む。切り取り線は横、切り欠きは左右に移る */
   .asks {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
   }
   .ask {
-    padding: 22px 22px 16px;
-    border-radius: 24px;
+    padding: 22px 22px 14px;
   }
+  .ask + .ask {
+    border-left: 0;
+    border-top: 2px dashed var(--ink);
+  }
+  .ask + .ask::before,
+  .ask + .ask::after {
+    top: -13px;
+    bottom: auto;
+  }
+  .ask + .ask::before { left: -13px; }
+  .ask + .ask::after { left: auto; right: -13px; }
 }
 
 @media (max-width: 380px) {
