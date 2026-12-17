@@ -165,10 +165,14 @@ h1, h2, h3 { line-height: 1.45; overflow-wrap: normal; word-break: auto-phrase; 
 .home-hero { padding: 56px 0 16px; }
 .home-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
 .home-hero p { margin-top: 14px; color: var(--muted); max-width: 600px; }
+.app-group { margin-top: 32px; }
+.app-group + .app-group { margin-top: 44px; }
+.app-group-title { font-size: .9375rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin-bottom: 14px; }
 .app-list { display: grid; gap: 16px; margin-top: 32px; }
+.app-group .app-list { margin-top: 0; }
 .app-card { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 20px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
 .app-card img { width: 72px; height: 72px; border-radius: 18px; grid-row: span 3; border: 1px solid var(--line); }
-.app-card h2 { font-size: 1.15rem; }
+.app-card h2, .app-card h3 { font-size: 1.15rem; }
 .app-card p { color: var(--muted); font-size: .9375rem; }
 .app-card .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: .875rem; font-weight: 600; }
 .app-card .links a { color: var(--ink); }
