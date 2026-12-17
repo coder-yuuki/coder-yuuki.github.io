@@ -3,94 +3,232 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>野久知 優希のアプリ</title>
-    <meta name="description" content="個人開発者 野久知 優希のアプリのサポートページ、ダウンロード、プライバシーポリシーです。" />
+    <title>野久知 優希 | 個人開発</title>
+    <meta name="description" content="個人開発者 野久知 優希（@coder_yuuki）のサイト。音声作品まわりのアプリ・Webサービスを中心に、作ったものやサポートページ、お問い合わせ先をまとめています。" />
+    <meta name="theme-color" content="#faf7f2" />
     <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/home.css" />
   </head>
-  <body>
+  <body class="home-page">
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="./"><span>野久知 優希のアプリ</span></a>
-        <a class="header-link" href="https://x.com/coder_yuuki" target="_blank" rel="noopener noreferrer">X ↗</a>
+        <a class="brand" href="./"><span>野久知 優希</span></a>
+        <nav class="home-nav" aria-label="メインメニュー">
+          <a href="#works">作ったもの</a>
+          <a href="#contact">お問い合わせ</a>
+          <a class="hide-sm" href="https://x.com/coder_yuuki" target="_blank" rel="noopener noreferrer">X ↗</a>
+          <a class="hide-sm" href="https://github.com/coder-yuuki" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
       </div>
     </header>
 
-    <main class="container">
-      <section class="home-hero">
-        <h1>アプリのサポート</h1>
-        <p>個人で開発しているiPhone・パソコン向けアプリやWebサービスの、使い方・ダウンロード・よくある質問・お問い合わせ先・プライバシーポリシーをまとめています。</p>
-      </section>
-
-      <section class="app-group" aria-labelledby="group-audio">
-        <h2 id="group-audio" class="app-group-title">音声作品</h2>
-        <div class="app-list">
-          <article class="app-card">
-            <img src="assets/img/koepick-icon.png" alt="" width="72" height="72" />
-            <h3>こえぴっく</h3>
-            <p>音声作品の試聴サンプルを縦スワイプで次々に聴いて探せる、無料のWebサービス。</p>
-            <div class="links">
-              <a href="https://koepick.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>
-              <a href="https://koepick.com/about" target="_blank" rel="noopener noreferrer">こえぴっくとは ↗</a>
-              <a href="https://koepick.com/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー ↗</a>
-            </div>
-          </article>
-
-          <article class="app-card">
-            <img src="assets/img/nyanvoice-icon.webp" alt="" width="72" height="72" />
-            <h3>にゃんボイス</h3>
-            <p>購入した音声作品を、iPhoneでまとめて整理して聴けるプレイヤー。</p>
-            <div class="links">
-              <a href="https://nyanvoice.com/">サポート</a>
-              <a href="https://nyanvoice.com/privacy.html">プライバシーポリシー</a>
-            </div>
-          </article>
-
-          <article class="app-card">
-            <img src="assets/img/voicetageditor-icon.png" alt="" width="72" height="72" />
-            <h3>VoiceTagEditor</h3>
-            <p>音声作品・ボイスドラマのタグやカバー画像、トラック番号をかんたんに整えられる無料デスクトップアプリ（macOS / Windows）。</p>
-            <div class="links">
-              <a href="voicetageditor/">ダウンロード・サポート</a>
-              <a href="voicetageditor/privacy.html">プライバシーポリシー</a>
-              <a href="https://github.com/coder-yuuki/VoiceTagEditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
+    <main class="container home-main">
+      <section class="profile-card" aria-labelledby="profile-name">
+        <div class="profile-avatar" aria-hidden="true">
+          <!-- プロフィール画像ができたら <img src="assets/img/..." alt="野久知 優希" /> に差し替え -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="19" width="4.5" height="10" rx="2.25" fill="currentColor" opacity="0.45" />
+            <rect x="17.5" y="13" width="4.5" height="22" rx="2.25" fill="currentColor" opacity="0.78" />
+            <rect x="25" y="9" width="4.5" height="30" rx="2.25" fill="currentColor" />
+            <rect x="32.5" y="16" width="4.5" height="16" rx="2.25" fill="currentColor" opacity="0.62" />
+          </svg>
+        </div>
+        <div class="profile-body">
+          <p class="profile-handle">個人開発者 · @coder_yuuki</p>
+          <h1 id="profile-name">野久知 優希</h1>
+          <p class="profile-bio">
+            スマホアプリやパソコン向けツール、Webサービスを個人で作っています。音声作品まわりのものが中心ですが、それ以外にも興味のあるものをいろいろ作っています。趣味はお絵描きです。
+          </p>
+          <ul class="profile-tags" aria-label="作っているもの">
+            <li>音声作品まわり</li>
+            <li>iPhoneアプリ</li>
+            <li>Webサービス</li>
+            <li>デスクトップアプリ</li>
+          </ul>
+          <div class="profile-actions">
+            <a class="button primary" href="#works">作ったものを見る</a>
+            <a class="button ghost" href="https://x.com/coder_yuuki" target="_blank" rel="noopener noreferrer">X ↗</a>
+            <a class="button ghost" href="https://github.com/coder-yuuki" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </div>
       </section>
 
-      <section class="app-group" aria-labelledby="group-other">
-        <h2 id="group-other" class="app-group-title">その他のアプリ</h2>
-        <div class="app-list">
-          <article class="app-card">
-            <img src="assets/img/waripair-icon.png" alt="" width="72" height="72" />
-            <h3>わりペア</h3>
-            <p>ふたりの立て替えを記録して、精算する金額をすぐに出せる割り勘アプリ。</p>
-            <div class="links">
-              <a href="waripair/">サポート</a>
-              <a href="waripair/privacy.html">プライバシーポリシー</a>
-              <a href="https://apps.apple.com/jp/app/id6757074358" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+      <section id="works" class="home-section" aria-labelledby="works-title">
+        <div class="home-section-head">
+          <p class="home-section-kicker">Works</p>
+          <h2 id="works-title">作ったもの</h2>
+          <p>公開しているアプリとWebサービスです。各ページから使い方・ダウンロード・プライバシーポリシーも確認できます。</p>
+        </div>
+
+        <section class="work-group" aria-labelledby="group-audio">
+          <div class="work-group-head">
+            <h3 id="group-audio">音声作品</h3>
+            <p>探す・聴く・整えるための3つ</p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/koepick-icon.png" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge role">探す</span>
+                    <span class="work-badge">Web</span>
+                  </div>
+                  <h4>こえぴっく</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">音声作品の試聴サンプルを縦スワイプで次々に聴いて探せる、無料のWebサービス。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="https://koepick.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>
+                <a href="https://koepick.com/about" target="_blank" rel="noopener noreferrer">こえぴっくとは ↗</a>
+                <a href="https://koepick.com/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/nyanvoice-icon.webp" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge role">聴く</span>
+                    <span class="work-badge">iPhone / iPad</span>
+                  </div>
+                  <h4>にゃんボイス</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">購入した音声作品を、iPhoneでまとめて整理して聴けるプレイヤー。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="https://nyanvoice.com/" target="_blank" rel="noopener noreferrer">公式サイト ↗</a>
+                <a href="https://nyanvoice.com/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/voicetageditor-icon.png" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge role">整える</span>
+                    <span class="work-badge">macOS / Windows</span>
+                  </div>
+                  <h4>VoiceTagEditor</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">音声作品・ボイスドラマのタグやカバー画像、トラック番号をかんたんに整えられる無料デスクトップアプリ。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="voicetageditor/">ダウンロード・サポート</a>
+                <a href="voicetageditor/privacy.html">プライバシーポリシー</a>
+                <a href="https://github.com/coder-yuuki/VoiceTagEditor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="work-group" aria-labelledby="group-other">
+          <div class="work-group-head">
+            <h3 id="group-other">その他のアプリ</h3>
+            <p>くらし・ひらめき・パズル</p>
+          </div>
+          <div class="work-grid">
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/waripair-icon.png" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge warm">くらし</span>
+                    <span class="work-badge">iPhone</span>
+                  </div>
+                  <h4>わりペア</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">ふたりの立て替えを記録して、精算する金額をすぐに出せる割り勘アプリ。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="waripair/">サポート</a>
+                <a href="waripair/privacy.html">プライバシーポリシー</a>
+                <a href="https://apps.apple.com/jp/app/id6757074358" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/shortidea-icon.png" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge warm">ひらめき</span>
+                    <span class="work-badge">iPhone</span>
+                  </div>
+                  <h4>ShortIdea</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">3つの言葉の組み合わせをスワイプで眺めて、小さなひらめきを見つけるアプリ。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="shortidea/">サポート</a>
+                <a href="shortidea/privacy.html">プライバシーポリシー</a>
+                <a href="https://apps.apple.com/jp/app/id6763704230" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="work-card-top">
+                <img class="work-card-icon" src="assets/img/palettecount-icon.png" alt="" width="60" height="60" />
+                <div class="work-card-meta">
+                  <div class="work-badges">
+                    <span class="work-badge warm">パズル</span>
+                    <span class="work-badge">iPhone</span>
+                  </div>
+                  <h4>PaletteCount</h4>
+                </div>
+              </div>
+              <p class="work-card-desc">行と列の「色の数」をヒントにマスを塗り分ける、3色のロジックパズル。</p>
+              <div class="work-card-links">
+                <a class="link-primary" href="palettecount/">サポート</a>
+                <a href="palettecount/privacy.html">プライバシーポリシー</a>
+                <a href="https://apps.apple.com/jp/app/id6758455430" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="contact" class="home-section" aria-labelledby="contact-title">
+        <div class="home-section-head">
+          <p class="home-section-kicker">Contact</p>
+          <h2 id="contact-title">お問い合わせ・募集</h2>
+          <p>サークル様からのご相談や掲載のお申し込みも歓迎しています。お気軽にご連絡ください。</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-item">
+            <div class="contact-item-head">
+              <img class="contact-item-icon" src="assets/img/koepick-icon.png" alt="" width="38" height="38" />
+              <h3>こえぴっく 掲載サークル募集</h3>
+            </div>
+            <p>音声作品の試聴サンプルを無料で掲載できます。ジャケット画像なしでも公開でき、購入はいつもの販売サイトへ案内します。</p>
+            <div class="contact-item-actions">
+              <a class="button primary" href="https://koepick.com/for-circles" target="_blank" rel="noopener noreferrer">掲載案内 ↗</a>
+              <a class="button ghost" href="mailto:support@koepick.com?subject=%E3%81%93%E3%81%88%E3%81%B4%E3%81%A3%E3%81%8F%E3%81%B8%E3%81%AE%E6%8E%B2%E8%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで相談</a>
             </div>
           </article>
 
-          <article class="app-card">
-            <img src="assets/img/shortidea-icon.png" alt="" width="72" height="72" />
-            <h3>ShortIdea</h3>
-            <p>3つの言葉の組み合わせをスワイプで眺めて、小さなひらめきを見つけるアプリ。</p>
-            <div class="links">
-              <a href="shortidea/">サポート</a>
-              <a href="shortidea/privacy.html">プライバシーポリシー</a>
-              <a href="https://apps.apple.com/jp/app/id6763704230" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+          <article class="contact-item">
+            <div class="contact-item-head">
+              <img class="contact-item-icon" src="assets/img/nyanvoice-icon.webp" alt="" width="38" height="38" />
+              <h3>にゃんボイス パートナー募集</h3>
+            </div>
+            <p>にゃんボイスにご協力いただける音声作品サークル様を募集しています。ご興味がありましたら、まずはお気軽にご連絡ください。</p>
+            <div class="contact-item-actions">
+              <a class="button primary" href="https://x.com/coder_yuuki" target="_blank" rel="noopener noreferrer">X で相談する ↗</a>
+              <a class="button ghost" href="https://nyanvoice.com/#partners" target="_blank" rel="noopener noreferrer">パートナー一覧 ↗</a>
             </div>
           </article>
 
-          <article class="app-card">
-            <img src="assets/img/palettecount-icon.png" alt="" width="72" height="72" />
-            <h3>PaletteCount</h3>
-            <p>行と列の「色の数」をヒントにマスを塗り分ける、3色のロジックパズル。</p>
-            <div class="links">
-              <a href="palettecount/">サポート</a>
-              <a href="palettecount/privacy.html">プライバシーポリシー</a>
-              <a href="https://apps.apple.com/jp/app/id6758455430" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+          <article class="contact-item featured">
+            <div>
+              <h3>その他のお問い合わせ・ご連絡</h3>
+              <p>アプリの感想やコラボ・開発のご相談などは X（@coder_yuuki）からどうぞ。不具合の報告や使い方の質問は、各アプリのサポートページにある窓口からご連絡いただくとスムーズです。</p>
+            </div>
+            <div class="contact-item-actions">
+              <a class="button primary" href="https://x.com/coder_yuuki" target="_blank" rel="noopener noreferrer">X（@coder_yuuki）へ ↗</a>
             </div>
           </article>
         </div>

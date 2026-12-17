@@ -1,13 +1,13 @@
 # coder-yuuki.github.io
 
-野久知 優希のアプリの、サポートページ・ダウンロード・プライバシーポリシーをまとめた静的サイトです。
-GitHub Pagesのユーザーサイト（`https://coder-yuuki.github.io/`）として公開する想定です。
+個人開発者 野久知 優希（`@coder_yuuki`）の個人サイト兼、各アプリのサポートページ・ダウンロード・プライバシーポリシーをまとめた静的サイトです。
+GitHub Pagesのユーザーサイト（`https://coder-yuuki.github.io/`）として公開しています。
 
 ## ページ
 
 | URL | 内容 |
 | --- | --- |
-| `/` | アプリ一覧 |
+| `/` | トップ（プロフィール・作ったもの・お問い合わせ） |
 | `/waripair/` | わりペア サポート |
 | `/waripair/privacy.html` | わりペア プライバシーポリシー |
 | `/shortidea/` | ShortIdea サポート |
@@ -22,6 +22,7 @@ GitHub Pagesのユーザーサイト（`https://coder-yuuki.github.io/`）とし
 ## 構成
 
 - `assets/site.css` : 全ページ共通のスタイル。アプリごとの色は `body` の `data-app` で切り替えます
+- `assets/home.css` : トップページ専用のスタイル
 - `assets/img/` : アプリアイコンとApp Storeの画面画像
 - `.nojekyll` : GitHub PagesでJekyllを使わない
 
