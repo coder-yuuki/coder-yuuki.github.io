@@ -13,6 +13,7 @@
   --container: min(960px, calc(100% - 48px));
   color-scheme: light;
 }
+body[data-app="koepost"] { --accent: #8c4727; --accent-soft: #fbefe7; }
 body[data-app="waripair"] { --accent: #c9405a; --accent-soft: #fdeff1; }
 body[data-app="shortidea"] { --accent: #1f2d52; --accent-soft: #fbf3dc; --accent-mark: #d9a521; }
 body[data-app="palettecount"] { --accent: #2160d8; --accent-soft: #eef3fe; --accent-mark: #f08a1c; }
@@ -31,6 +32,7 @@ body[data-app="voicetageditor"] { --accent: #c92a1d; --accent-soft: #fdf1ee; --a
     --accent-soft: #2a2a31;
     color-scheme: dark;
   }
+  :root:not([data-theme="light"]) body[data-app="koepost"] { --accent: #ecbea0; --accent-ink: #1e1410; --accent-soft: #372821; }
   :root:not([data-theme="light"]) body[data-app="waripair"] { --accent: #f07c90; --accent-ink: #2a0d13; --accent-soft: #3a2228; }
   :root:not([data-theme="light"]) body[data-app="shortidea"] { --accent: #f0c24e; --accent-ink: #1a1505; --accent-soft: #332c19; }
   :root:not([data-theme="light"]) body[data-app="palettecount"] { --accent: #7aa7ff; --accent-ink: #0a1630; --accent-soft: #1f2a42; }

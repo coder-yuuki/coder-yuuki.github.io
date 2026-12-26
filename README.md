@@ -8,6 +8,7 @@ GitHub Pagesのユーザーサイト（`https://coder-yuuki.github.io/`）とし
 | URL | 内容 |
 | --- | --- |
 | `/` | トップ（プロフィール・作ったもの・お問い合わせ） |
+| `/koepost/privacy.html` | こえぽす プライバシーポリシー |
 | `/waripair/` | わりペア サポート |
 | `/waripair/privacy.html` | わりペア プライバシーポリシー |
 | `/shortidea/` | ShortIdea サポート |
